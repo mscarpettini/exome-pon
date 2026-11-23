@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite this software version and the thesis describing the methods."
+type: software
+title: exome-pon
+version: 0.1.0
+license: MIT
+authors:
+  - family-names: Scarpettini
+    given-names: Marco
+references:
+  - type: thesis
+    title: Evaluación y desarrollo de métodos de detección de variantes en el número de copias en datos de exoma
+    authors:
+      - family-names: Scarpettini
+        given-names: Marco
+    year: 2026
+    institution:
+      name: Universidad de Buenos Aires, Facultad de Ciencias Exactas y Naturales

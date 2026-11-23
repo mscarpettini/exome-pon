@@ -1,0 +1,5 @@
+sample_id	path
+QUERY	counts/QUERY.counts.tsv
+CLOSE	counts/CLOSE.counts.tsv
+OTHER	counts/OTHER.counts.tsv
+SHIFT	counts/SHIFT.counts.tsv

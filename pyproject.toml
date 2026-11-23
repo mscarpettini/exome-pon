@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "exome-pon"
+version = "0.1.0"
+description = "Select and bootstrap exome reference panels from interval read counts"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Marco Scarpettini"}]
+dependencies = ["numpy>=1.24,<3", "scipy>=1.10,<2"]
+
+[project.optional-dependencies]
+test = ["pytest>=7,<10"]
+
+[project.scripts]
+exome-pon = "exome_pon.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
