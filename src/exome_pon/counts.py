@@ -9,6 +9,8 @@ import numpy as np
 
 @dataclass
 class Counts:
+    """One sample's counts aligned to its ordered intervals and SAM dictionary."""
+
     sample: str
     sq_lines: list[str]
     contigs: dict[str, int]
@@ -16,6 +18,7 @@ class Counts:
     values: np.ndarray
 
     def check_grid(self, other: "Counts", path: Path) -> None:
+        """Raise ValueError if contig names, lengths, order or interval rows differ."""
         if list(self.contigs.items()) != list(other.contigs.items()):
             raise ValueError(f"{path}: sequence dictionary differs from {self.sample}")
         if self.intervals != other.intervals:
@@ -23,6 +26,12 @@ class Counts:
 
 
 def read_counts(path: Path) -> Counts:
+    """Read a single-sample GATK TSV, preserving its @SQ records and row order.
+
+    Expect a sample name in @RG and nonoverlapping, 1-based inclusive
+    intervals sorted by dictionary order and coordinate. Malformed headers,
+    invalid counts or invalid interval rows raise ValueError.
+    """
     samples = set()
     sq_lines = []
     contigs = {}
@@ -82,6 +91,11 @@ def read_counts(path: Path) -> Counts:
 
 
 def write_counts(path: Path, sample: str, template: Counts, values: np.ndarray) -> None:
+    """Write a GATK TSV given one integer count per template interval.
+
+    Copy the complete @SQ records in dictionary order, keep the template's
+    interval coordinates and use sample for the new read group's ID and SM.
+    """
     with path.open("w", encoding="utf-8", newline="") as handle:
         handle.write("@HD\tVN:1.6\tSO:coordinate\n")
         for line in template.sq_lines:

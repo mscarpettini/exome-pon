@@ -13,6 +13,8 @@ bash example/run.sh
 
 Abrí `demo/fft_corr_mid.tsv` y `demo/pearson.tsv`. El primer criterio elige **SHIFT y CLOSE**. El segundo elige **CLOSE y OTHER**. SHIFT reproduce el espectro del caso porque su patrón está desplazado tres intervalos. En `demo/enriched/` están los dos perfiles generados a partir de SHIFT y CLOSE y el manifiesto con los donantes, las semillas y las versiones. La última línea de la demo verifica los dos rankings y los 100 conteos contra la implementación de la tesis.
 
+Para reproducir la validación con las mismas versiones de Python, NumPy, SciPy y pytest, seguí los pasos de Conda desde un clon limpio. [Instrucciones de validación](../README.md#reproduce-the-numerical-validation)
+
 Para usar muestras propias, reemplazá la consulta y el manifiesto del ejemplo por tus archivos. El manifiesto tiene dos columnas separadas por tabuladores, `sample_id` y `path`. Usá TSV de GATK con el nombre de muestra en `@RG`, el diccionario `@SQ` y la misma grilla ordenada en todos los archivos. Excluí otras bibliotecas o réplicas de la misma persona antes de seleccionar controles. [Manifiesto de ejemplo](../example/controls.tsv)
 
 ```sh

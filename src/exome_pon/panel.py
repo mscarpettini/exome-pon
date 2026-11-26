@@ -39,6 +39,17 @@ def load_named(sample, path):
 
 
 def select(query: Path, controls: Path, k: int, metric: str, out: Path) -> None:
+    """Rank controls against a query count TSV and write a new ranking TSV.
+
+    Read candidates from the controls manifest and exclude the query sample ID.
+    Report both correlations and mark the top k by the chosen metric
+    (fft_corr_mid or pearson). Ties are ordered by ascending sample ID.
+    Undefined scores appear as NA. A candidate needs a defined score for the
+    chosen metric to qualify.
+
+    Raise ValueError for invalid inputs, incompatible grids or too few eligible
+    controls, and FileExistsError if the output path already exists.
+    """
     if k < 1:
         raise ValueError("k must be positive")
     case = read_counts(query)
@@ -76,6 +87,17 @@ def select(query: Path, controls: Path, k: int, metric: str, out: Path) -> None:
 
 
 def enrich(panel: Path, number: int, draws: int, seed: int, out: Path) -> None:
+    """Write bootstrap profiles and a run manifest to a new output directory.
+
+    Use rows marked selected=1 in a single query's ranking TSV, in row order.
+    For each of the ``number`` profiles, sample ``draws`` donor counts per
+    interval. The run seed determines each profile's seed. The manifest
+    records donors, output files, seeds, parameters and software versions.
+
+    Raise ValueError for an invalid panel or sampling parameters, including
+    a query among the donors or incompatible donor grids. An existing output
+    directory raises FileExistsError.
+    """
     if min(number, draws) < 1 or seed < 0:
         raise ValueError("number and draws must be positive and seed must be nonnegative")
     if out.exists():
@@ -109,6 +131,8 @@ def enrich(panel: Path, number: int, draws: int, seed: int, out: Path) -> None:
         raise ValueError("a generated sample ID collides with an input ID")
 
     donor_matrix = np.stack(vectors)
+    # The thesis draws in lexical contig order (chr10 before chr2). Changing
+    # that order would assign the same seeded draws to different intervals.
     order = np.asarray(sorted(range(len(template.intervals)), key=template.intervals.__getitem__))
     rng = np.random.default_rng(seed)
     run = {

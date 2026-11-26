@@ -1,0 +1,11 @@
+name: exome-pon-validation
+channels:
+  - defaults
+dependencies:
+  - python=3.12.12
+  - numpy=2.5.2
+  - scipy=1.18.0
+  - pytest=9.1.1
+  - pip
+  - setuptools>=77
+  - wheel

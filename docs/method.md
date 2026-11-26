@@ -4,7 +4,9 @@
 
 Read the count vector in reference dictionary and coordinate order, concatenating contigs. Center the counts by their mean, take the discrete Fourier transform, and divide the squared magnitudes by their sum over the first `floor(n/2)` bins. Select frequencies **0.1 < f ≤ 0.3 cycles per interval** and correlate the two power vectors with Pearson’s coefficient. The second score is Pearson’s coefficient on the two aligned count vectors. Normalizing each count profile to a z-score gives the same direct correlation.
 
-The frequency axis is indexed by target order. Physical gaps between targets vary, and contig boundaries are concatenated. The power spectrum discards phase. In the demo, SHIFT has spectral correlation 1.0 and direct correlation approximately −0.497. Either score can track technical structure. Evaluate the choice on independent cases at the same panel size.
+The period is `T = 1/f`, so the band spans **10/3 ≤ T < 10 capture intervals per cycle**. For example, 0.2 cycles per interval corresponds to a pattern repeating every 5 intervals. The physical distance covered by those intervals varies with target widths and gaps.
+
+The power spectrum discards phase. In the demo, SHIFT has spectral correlation 1.0 and direct correlation approximately −0.497. Either score can track technical structure. Evaluate the choice on independent cases at the same panel size.
 
 A constant vector has undefined correlation. The spectral score also needs at least ten input intervals and two varying power bins in the specified band. Undefined scores are reported as `NA` and a sample with an undefined ranking score is ineligible for selection.
 
