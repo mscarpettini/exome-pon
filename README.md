@@ -44,6 +44,8 @@ The original enrichment experiment compared calls for two cases against calls fr
 
 Before submitting a method change, run the tests and demo and explain any differences in the numerical outputs. Include the command, version and a fictional input when reporting a bug. [Changelog](CHANGELOG.md)
 
+Write commit subjects in English using Conventional Commits. Use a type such as `feat`, `fix`, `docs` or `test`, with an optional scope naming the affected part of the project. For example, `docs(method): explain the spectral period in capture intervals`. [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/)
+
 MIT license. Cite the software version and Marco Scarpettini’s thesis, *Evaluación y desarrollo de métodos de detección de variantes en el número de copias en datos de exoma*, Universidad de Buenos Aires. [Citation metadata](CITATION.cff)
 
 ### Reproduce the numerical validation
